@@ -1,7 +1,7 @@
-# Ignore node_modules anywhere
+# Ignore node_modules everywhere
 **/node_modules/
 
-# Ignore environment files anywhere
+# Ignore all environment files everywhere
 **/.env
 **/.env.*
 **/*.env
