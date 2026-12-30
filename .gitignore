@@ -1,9 +1,11 @@
-# Ignore all node_modules anywhere
-node_modules/
+# Ignore node_modules anywhere
+**/node_modules/
 
-# Ignore all env files anywhere (including templates and Angular environments)
-.env
-.env.*
-*.env
-*.env.*
-environment*.ts
+# Ignore environment files anywhere
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+
+# Ignore Angular environment files
+**/environment*.ts
