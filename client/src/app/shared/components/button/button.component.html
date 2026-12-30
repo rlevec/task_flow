@@ -1,0 +1,18 @@
+<button
+  [type]="type()"
+  [class]="buttonClasses()"
+  [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel() || title() || null"
+  [attr.aria-expanded]="ariaExpanded()"
+  [attr.title]="tooltip() || null"
+  (click)="handleClick($event)"
+>
+  <ng-content select="[buttonIcon]" />
+  @if (title()) {
+    <span class="btn__title">{{ title() }}</span>
+  }
+  @if (icon()) {
+    <ng-icon [svg]="icon()!" [size]="iconSize() + 'px'" [color]="iconColor()" />
+  }
+  <ng-content />
+</button>

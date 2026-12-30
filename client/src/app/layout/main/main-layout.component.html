@@ -1,0 +1,75 @@
+<div class="admin-shell" [class.admin-shell--collapsed]="sidebarCollapsed()">
+  <aside class="admin-sidebar" aria-label="Commerce administration">
+    <div class="admin-sidebar__header">
+      @if (!sidebarCollapsed()) {
+        <span class="admin-sidebar__brand">
+          {{ sidebar()?.title ?? 'Commerce Admin' }}
+        </span>
+      }
+
+      <button-component
+        variant="ghost"
+        size="sm"
+        [ariaLabel]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+        [ariaExpanded]="!sidebarCollapsed()"
+        [icon]="sidebarCollapsed() ? panelOpenIcon : panelCloseIcon"
+        iconSize="20"
+        (clicked)="toggleSidebar()"
+      />
+    </div>
+
+    @if (sidebar(); as navigation) {
+      <nav class="admin-sidebar__nav">
+        @for (item of navigation.sections; track item.id) {
+          <a
+            class="admin-sidebar__link"
+            [routerLink]="item.route"
+            routerLinkActive="admin-sidebar__link--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            [title]="sidebarCollapsed() ? item.label : item.description"
+          >
+            <ng-icon [svg]="iconFor(item.id)" size="18" />
+
+            @if (!sidebarCollapsed()) {
+              <span>{{ item.label }}</span>
+            }
+          </a>
+        }
+      </nav>
+    } @else {
+      <div class="admin-sidebar__loading" role="status">Loading navigation...</div>
+    }
+
+    <div class="admin-sidebar__footer">
+      <button-component
+        class="admin-sidebar__action"
+        variant="success"
+        size="sm"
+        ariaLabel="Profile"
+        [title]="!sidebarCollapsed() ? 'Profile' : ''"
+        [tooltip]="sidebarCollapsed() ? 'Profile' : ''"
+        [icon]="userIcon"
+        iconSize="18"
+        (clicked)="openProfile()"
+      />
+
+      <button-component
+        class="admin-sidebar__action"
+        variant="danger"
+        size="sm"
+        ariaLabel="Log out"
+        [title]="!sidebarCollapsed() ? 'Log out' : ''"
+        [tooltip]="sidebarCollapsed() ? 'Log out' : ''"
+        [icon]="logoutIcon"
+        iconSize="18"
+        (clicked)="logout()"
+      />
+    </div>
+  </aside>
+
+  <div class="admin-shell__main">
+    <main class="admin-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

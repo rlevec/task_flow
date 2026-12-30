@@ -1,0 +1,51 @@
+<div class="form-field">
+  <label [for]="field().name">{{ field().label }}</label>
+  <div>
+    @if (showFieldIcon() && getFieldIcon(field().name); as icon) {
+      <ng-icon [svg]="icon" [size]="fieldIconSize()" class="form-field__icon" />
+    }
+    @if (isFormField()) {
+      @if (fieldNode(); as node) {
+        <input
+          [id]="field().name"
+          [type]="inputType()"
+          [placeholder]="field().placeholder ?? ''"
+          [formField]="asStringField(node)"
+          [class.padding-field-icon]="showFieldIcon() && !!getFieldIcon(field().name)"
+          [class.padding-password-toggle]="field().isPassword"
+        />
+      }
+    } @else {
+      <input [id]="field().name" [type]="inputType()" [placeholder]="field().placeholder ?? ''" />
+    }
+
+    @if (field().isPassword) {
+      <button-component
+        (clicked)="togglePasswordVisibility()"
+        [icon]="passwordIcon()"
+        type="button"
+        variant="ghost"
+        size="sm"
+        [ariaLabel]="passwordToggle() ? 'Hide password' : 'Show password'"
+        [iconSize]="'18'"
+      />
+    }
+  </div>
+  @if (validationPills().length) {
+    <ul class="validation-pills" aria-live="polite">
+      @for (pill of validationPills(); track pill.id) {
+        <li class="validation-pill" [class]="'validation-pill--' + pill.status">
+          {{ pill.label }}
+        </li>
+      }
+    </ul>
+  } @else if (fieldState(); as state) {
+    @if (state.touched() && state.invalid()) {
+      <ul class="errors">
+        @for (error of state.errors(); track error.kind) {
+          <li>{{ error.message }}</li>
+        }
+      </ul>
+    }
+  }
+</div>

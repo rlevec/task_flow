@@ -1,0 +1,30 @@
+<label class="form-checkbox">
+  @if (fieldNode(); as node) {
+    <input [id]="field().name" type="checkbox" [formField]="asBooleanField(node)" />
+  }
+  <span class="form-checkbox__text">
+    @if (field().labels?.length) {
+      @for (part of field().labels; track $index) {
+        @if (part.isLink && part.url) {
+          <a [routerLink]="part.url" (click)="$event.stopPropagation()">{{ part.value }}</a>
+        } @else {
+          <span>{{ part.value }}</span>
+        }
+        @if (!$last) {
+          {{ ' ' }}
+        }
+      }
+    } @else {
+      {{ field().label }}
+    }
+  </span>
+</label>
+@if (fieldState(); as state) {
+  @if (state.touched() && state.invalid()) {
+    <ul class="errors">
+      @for (error of state.errors(); track error.kind) {
+        <li>{{ error.message }}</li>
+      }
+    </ul>
+  }
+}

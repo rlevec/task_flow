@@ -1,0 +1,44 @@
+.form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    cursor: pointer;
+
+
+  input[type='checkbox'] {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .form-checkbox__text {
+    min-width: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+
+    a {
+      color: var(--color-primary);
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+ .errors {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--color-danger, #dc2626);
+  }

@@ -1,0 +1,11 @@
+
+@if (loading()) {
+  <p class="auth-flow-message" role="status">Loading form...</p>
+}
+@if (formData(); as data) {
+  <form-component
+    [data]="data"
+    [busy]="submitting()"
+    (formSubmit)="onSubmit($event)"
+  />
+}

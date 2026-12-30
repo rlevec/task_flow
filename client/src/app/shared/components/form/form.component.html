@@ -1,0 +1,40 @@
+<form [formRoot]="dynamicForm" (submit)="onSubmit($event)">
+  <h3>{{ data().header }}</h3>
+  <p>{{ data().description }}</p>
+
+  @for (field of data().fields; track field.name) {
+    @if (getFieldNode(field.name); as fieldNode) {
+      @let checkbox = isCheckbox(field);
+      @let selectField = isSelect(field);
+      @let fieldState = fieldNode();
+
+      <div [class]="checkbox ? 'form-checkbox' : selectField ? 'form-select' : 'form-field'">
+        @if (selectField) {
+          <select-component [field]="field" [fieldNode]="fieldNode" [fieldState]="fieldState" [showFieldIcon]="true"  [removableValue]="true"/>
+        } @else if (checkbox) {
+          <checkbox-component [field]="field" [fieldNode]="fieldNode" [fieldState]="fieldState"/>
+        } @else {
+          <input-component [field]="field" [fieldNode]="fieldNode" [isFormField]="true" [showFieldIcon]="true" [fieldState]="fieldState"/>
+        }
+      </div>
+    }
+  }
+
+  @if (data().links?.length) {
+    <div class="form-links">
+      @for (link of data().links; track link.id) {
+        <p class="form-link-item">
+          {{ link.label }}
+          <a [routerLink]="link.route">{{ link.labelWithLink }}</a>
+        </p>
+      }
+    </div>
+  }
+
+  <button-component
+    type="submit"
+    variant="primary"
+    [title]="busy() || dynamicForm().submitting() ? 'Submitting...' : data().button"
+    [disabled]="busy() || dynamicForm().submitting() || dynamicForm().pending() || dynamicForm().invalid()"
+  />
+</form>

@@ -1,0 +1,24 @@
+@if (modalService.active(); as m) {
+  <div class="modal-backdrop" (click)="modalService.dismiss()">
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="modalService.dismiss()"
+    >
+      <header class="modal-header">
+        <h2>{{ m.title }}</h2>
+      <button-component
+          variant="ghost"
+          size="sm"
+          [icon]="closeIcon"
+          [iconSize]="'18'"
+          ariaLabel="Close modal"
+          (clicked)="modalService.dismiss()"
+        />
+      </header>
+      <ng-container *ngComponentOutlet="m.component; inputs: { data: m.data, close: m.close }" />
+    </div>
+  </div>
+}

@@ -1,0 +1,59 @@
+<div class="form-select">
+  <label class="form-select__label" [for]="field().name">{{ field().label }}</label>
+
+  <div class="form-select__control">
+    @if (showFieldIcon() && getFieldIcon(field().name); as icon) {
+      <ng-icon [svg]="icon" [size]="fieldIconSize()" class="form-field__icon" />
+    }
+
+    <div
+      [id]="field().name"
+      class="field"
+      [class.placeholder]="!hasFieldValue()"
+      [class.has-icon]="showFieldIcon() && !!getFieldIcon(field().name)"
+      [class.has-clear]="removableValue() && hasFieldValue()"
+      [class.is-open]="dropdownOpen()"
+      (click)="toggleDropdown()"
+    >
+      {{ formSelectedValue() }}
+    </div>
+
+    <div class="form-select__actions">
+      @if (removableValue() && hasFieldValue() && !field().required) {
+        <button
+          type="button"
+          class="form-select__clear"
+          aria-label="Clear selection"
+          (click)="clearValue($event)"
+        >
+          <ng-icon [svg]="clearIcon" size="14" />
+        </button>
+      }
+
+      <ng-icon
+        [svg]="chevronIcon"
+        size="16"
+        class="form-select__caret"
+        [class.is-open]="dropdownOpen()"
+      />
+    </div>
+
+    @if (dropdownOpen()) {
+      <div class="options">
+        @for (option of field().options; track $index) {
+          <div class="option" (click)="selectOption(option)">{{ option }}</div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (fieldState(); as state) {
+    @if (state.touched() && state.invalid()) {
+      <ul class="errors">
+        @for (error of state.errors(); track error.kind) {
+          <li>{{ error.message }}</li>
+        }
+      </ul>
+    }
+  }
+</div>
