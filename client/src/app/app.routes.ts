@@ -78,6 +78,16 @@ const mainRoutes: Routes = [
         data: { formType: 'tasks' },
         loadComponent: () => import('./pages/tasks/tasks.page').then((m) => m.TasksPage),
       },
+      {
+        path: 'calendar',
+        data: { formType: 'calendar' },
+        loadComponent: () => import('./pages/calendar/calendar.page').then((m) => m.CalendarPage),
+      },
+      {
+        path: 'team',
+        data: { formType: 'team' },
+        loadComponent: () => import('./pages/team/team.page').then((m) => m.TeamPage),
+      },
     ],
   },
 ];
